@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?> — <?= e(APP_NAME) ?></title>
-    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 </head>
 <body>
 <div class="layout">
@@ -54,3 +54,11 @@
             <h1><?= e($pageTitle) ?></h1>
             <span class="topbar-date"><?= date('d-m-Y') ?></span>
         </header>
+
+                <?php // Pertemuan 11: tampilkan flash message (jika ada), lalu otomatis terhapus ?>
+        <?php $pesanFlash = flash(); ?>
+        <?php if ($pesanFlash): ?>
+            <div class="alert alert-<?= e($pesanFlash['jenis']) ?>">
+                <?= e($pesanFlash['pesan']) ?>
+            </div>
+        <?php endif; ?>
